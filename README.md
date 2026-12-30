@@ -53,5 +53,5 @@ Requires Node 20+ (uses the built-in `node:test` runner via `tsx`). CI runs all 
 
 [MIT](./LICENSE) © 2026 Ruchit Suthar — the original modules (`url-shortener/`, `notification-system/`, `patterns/`, `consistency/`).
 
-- `playground/` (interactive UI, labs, Docker stack): [MIT](./playground/LICENSE) © 2026 Rajvardhan-singh-26.
+- `playground/` (interactive UI, labs, Docker stack): [MIT](./playground/LICENSE) © 2026 Rajvardhan Singh Bhadauriya.
 - `playground/primer/`: [System Design Primer](https://github.com/donnemartin/system-design-primer) by Donne Martin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), included unmodified as a git submodule.

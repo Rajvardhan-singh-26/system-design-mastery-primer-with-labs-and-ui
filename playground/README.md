@@ -74,7 +74,7 @@ credentials; every port binds to 127.0.0.1 and isn't reachable from other machin
 
 ## License
 
-- `playground/` (except `primer/`): [MIT](./LICENSE) © 2026 Rajvardhan-singh-26.
+- `playground/` (except `primer/`): [MIT](./LICENSE) © 2026 Rajvardhan Singh Bhadauriya.
 - `playground/primer/`: [System Design Primer](https://github.com/donnemartin/system-design-primer)
   by Donne Martin, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see
   `primer/LICENSE.txt`. Included unmodified as a submodule.
