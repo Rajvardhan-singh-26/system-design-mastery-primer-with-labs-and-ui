@@ -1,0 +1,65 @@
+# Live infrastructure for the System Design Lab: a real Nginx load balancer in front of 3 Node app
+# containers, Redis (primary + replica), Postgres, and a CDN-style Nginx edge cache.
+# Credentials and ports come from .env (see .env.example); every port binds to 127.0.0.1 only.
+name: sdlab
+
+x-app-env: &app-env
+  PGHOST: db
+  PGPORT: "5432"
+  PGUSER: ${POSTGRES_USER:-lab}
+  PGPASSWORD: ${POSTGRES_PASSWORD:-lab_password}
+  PGDATABASE: ${POSTGRES_DB:-lab}
+
+x-app: &app
+  build: ./app
+  image: sdlab-app:latest
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  restart: "no"
+
+services:
+  app1: { <<: *app, environment: { <<: *app-env, NAME: app1 } }
+  app2: { <<: *app, environment: { <<: *app-env, NAME: app2 } }
+  app3: { <<: *app, environment: { <<: *app-env, NAME: app3 } }
+
+  lb:
+    image: nginx:1.27.5-alpine
+    ports: ["127.0.0.1:${LB_PORT:-8080}:80"]
+    volumes: ["./nginx:/etc/nginx/conf.d:ro"]
+    depends_on: [app1, app2, app3]
+
+  edge:
+    image: nginx:1.27.5-alpine
+    ports: ["127.0.0.1:${EDGE_PORT:-8081}:80"]
+    volumes: ["./edge:/etc/nginx/conf.d:ro"]
+    depends_on: [lb]
+
+  redis:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:${REDIS_PORT:-6379}:6379"]
+
+  redis-replica:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--replicaof", "redis", "6379"]
+    ports: ["127.0.0.1:${REDIS_REPLICA_PORT:-6380}:6379"]
+    depends_on: [redis]
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab_password}
+      POSTGRES_DB: ${POSTGRES_DB:-lab}
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
