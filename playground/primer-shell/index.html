@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System Design Primer</title>
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="images/jj3A5N8.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css" />
+  <style>
+    :root { --theme-color: #c2410c; --content-max-width: 900px; }
+    .markdown-section img { max-width: 100%; }
+    .markdown-section p[align="center"] { text-align: center; }
+    .sidebar { padding-top: 8px; }
+    .sidebar .app-name { margin: 8px 0 16px; }
+  </style>
+</head>
+<body>
+  <div id="app">Loading…</div>
+  <script>
+    // Local study copy of donnemartin/system-design-primer.
+    // Notebook solutions can't render here, so their links go to nbviewer.
+    const NB = "https://nbviewer.org/github/donnemartin/system-design-primer/blob/master/";
+    window.$docsify = {
+      name: "System Design Primer",
+      repo: "donnemartin/system-design-primer",
+      loadSidebar: false,
+      subMaxLevel: 3,
+      maxLevel: 4,
+      auto2top: true,
+      relativePath: true,
+      search: { depth: 4, placeholder: "Search the primer", noData: "No results" },
+      plugins: [
+        (hook) => hook.beforeEach((md) =>
+          md.replace(/http:\/\/i\.imgur\.com\//g, "https://i.imgur.com/").replace(/\]\(((?:\.\.\/)*solutions\/[^)\s]+\.ipynb)\)/g, (_m, p) => `](${NB}${p.replace(/^(\.\.\/)+/, "")})`)
+        ),
+      ],
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+</body>
+</html>

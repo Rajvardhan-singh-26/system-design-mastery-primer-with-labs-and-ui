@@ -372,7 +372,11 @@ function readJson(req: IncomingMessage): Promise<any> {
   });
 }
 
-const PRIMER_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "system-design-primer");
+const HERE = dirname(fileURLToPath(import.meta.url));
+// The primer is a git submodule (playground/primer); its docsify page lives in primer-shell/ so the
+// submodule stays an untouched copy of upstream.
+const PRIMER_DIR = resolve(HERE, "primer");
+const PRIMER_SHELL = resolve(HERE, "primer-shell");
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".md": "text/markdown; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml",
@@ -421,10 +425,17 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === "GET") {
-      // /primer/* → the local clone of system-design-primer (sibling of this repo), if present.
+      // /primer/* → the system-design-primer submodule, rendered by the docsify page in primer-shell/.
       if (url.pathname === "/primer") {
         res.writeHead(302, { location: "/primer/" });
         return res.end();
+      }
+      if (url.pathname === "/primer/" || url.pathname === "/primer/index.html") {
+        if (!(await stat(join(PRIMER_DIR, "README.md")).catch(() => null))) {
+          res.writeHead(503, { "content-type": "text/plain; charset=utf-8" });
+          return res.end("The primer submodule isn't checked out. Run:\n\n  git submodule update --init\n\nthen reload.");
+        }
+        if (await serveStatic(PRIMER_SHELL, "/index.html", res)) return;
       }
       const served = url.pathname.startsWith("/primer/")
         ? await serveStatic(PRIMER_DIR, url.pathname.slice("/primer".length), res)

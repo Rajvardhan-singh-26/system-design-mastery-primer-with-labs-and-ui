@@ -6,14 +6,17 @@ System Design Primer at `/primer/` and a live Docker lab with real servers.
 ## Run
 
 ```bash
-cd system-design-mastery/playground
+git clone --recurse-submodules https://github.com/Rajvardhan-singh-26/system-design-mastery-primer-with-labs-and-ui.git
+cd system-design-mastery-primer-with-labs-and-ui/playground
 npm install        # first time only
 npm start          # → http://localhost:3000
 ```
 
-The primer is served from `../../system-design-primer` (a sibling clone of
-https://github.com/donnemartin/system-design-primer). Without it, `/primer/` returns 404 and
-everything else still works.
+The primer is the git submodule `playground/primer`
+(https://github.com/donnemartin/system-design-primer). If you cloned without
+`--recurse-submodules`, run `git submodule update --init` once. Without it, `/primer/` shows that
+hint and everything else still works. To pull upstream primer updates:
+`git submodule update --remote playground/primer`.
 
 ## Live infrastructure (Docker)
 
@@ -62,7 +65,18 @@ credentials; every port binds to 127.0.0.1 and isn't reachable from other machin
 
 - `server.ts`: HTTP server. API for the four repo examples (imported from the sibling folders),
   static files, and `/primer/`.
+- `primer/`: the System Design Primer (git submodule, unmodified). `primer-shell/index.html` is
+  the docsify page that renders it.
 - `live.ts`: drives Docker Compose and sends real traffic through Nginx (`/api/live/*`).
 - `infra/`: compose file, app container, Nginx config (regenerated when you switch algorithms), DB seed.
 - `public/`: the app shell (`app.js`, `lib.js`, `app.css`) and one file per lesson in `public/lessons/`
   (see `public/lessons/README.md` for the lesson format).
+
+## License
+
+- `playground/` (except `primer/`): [MIT](./LICENSE) © 2026 Rajvardhan-singh-26.
+- `playground/primer/`: [System Design Primer](https://github.com/donnemartin/system-design-primer)
+  by Donne Martin, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see
+  `primer/LICENSE.txt`. Included unmodified as a submodule.
+- The rest of the repository (`url-shortener/`, `notification-system/`, `patterns/`,
+  `consistency/`): [MIT](../LICENSE) © 2026 Ruchit Suthar.
