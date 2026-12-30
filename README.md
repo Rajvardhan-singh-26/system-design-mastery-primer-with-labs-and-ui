@@ -8,6 +8,22 @@ Maintained by [Ruchit Suthar](https://ruchitsuthar.com) — Software Architect &
 
 > ⭐ **If this helped a design click, star the repo** — it helps other engineers find it.
 
+## 🧪 System Design Lab: interactive UI and live Docker labs
+
+[`playground/`](./playground) turns this repo into a local course: **13 lessons**, each going **Read → Watch → Try it → Check yourself**. Every lesson has a 🐳 live lab running on real containers (Nginx load balancer and edge cache, 3 Node.js apps, Redis primary and replica, Postgres 17), and the full [System Design Primer](https://github.com/donnemartin/system-design-primer) is served at `/primer/`.
+
+![Lesson overview with progress and XP](./playground/docs/screenshots/home.png)
+
+![Live lab: real Nginx load balancer splitting 90 requests across three containers](./playground/docs/screenshots/live-load-balancer.png)
+
+```bash
+git clone --recurse-submodules https://github.com/Rajvardhan-singh-26/system-design-mastery-primer-with-labs-and-ui.git
+cd system-design-mastery-primer-with-labs-and-ui/playground
+npm install && npm start     # http://localhost:3000 (the live labs need Docker Desktop)
+```
+
+See the [playground README](./playground/README.md) for the Docker stack and Postgres credentials.
+
 ---
 
 ## Why this exists

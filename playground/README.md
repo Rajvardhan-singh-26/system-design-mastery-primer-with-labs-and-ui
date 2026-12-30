@@ -3,6 +3,10 @@
 A local learning app: 13 lessons, each with **Read → Try it → Check yourself**, plus the full
 System Design Primer at `/primer/` and a live Docker lab with real servers.
 
+![Lesson overview with progress and XP](./docs/screenshots/home.png)
+
+![Live lab: real Nginx load balancer splitting 90 requests across three containers](./docs/screenshots/live-load-balancer.png)
+
 ## Run
 
 ```bash
